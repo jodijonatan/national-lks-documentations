@@ -1,0 +1,45 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#canvas {
+  width: 100%;
+  display: grid;
+  justify-content: center;
+  background-color: black;
+}
+
+#container {
+  width: 480px;
+  background-color: white;
+  height: 100vh;
+}
+
+.navigation-bar {
+  bottom: 0;
+}
+
+.navigation-container {
+  height: 90vh;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+}
+
+.navigation-list {
+  width: 50px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 2px black solid;
+}
+
+.header-text {
+  font-family: monospace;
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchboard - Tactical Whiteboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="theme-chalkboard">
+    <header class="app-header">
+        <div class="brand">
+            <h1>Matchboard</h1>
+            <span class="subtitle">Tactical Whiteboard</span>
+        </div>
+        <div class="header-actions">
+            <button id="btn-undo" class="btn" title="Undo (Ctrl+Z)"><img
+                    src="./icons/undo.svg" alt="Undo"></button>
+            <button id="btn-redo" class="btn" title="Redo (Ctrl+Y)"><img
+                    src="./icons/redo.svg" alt="Redo"></button>
+            <button id="btn-clear" class="btn btn-danger">Clear All</button>
+            <button id="btn-export-svg" class="btn">Export SVG</button>
+            <button id="btn-export-png" class="btn btn-primary"><img
+                    src="./icons/export-image.svg" alt="Export"> Export
+                PNG</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <aside class="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn active" data-tool="move" title="Move"><img
+                        src="./icons/move.svg" alt="Move"></button>
+                <button class="tool-btn" data-tool="eraser" title="Eraser"><img
+                        src="./icons/eraser.svg" alt="Eraser"></button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" data-tool="cone" title="Cone"><img
+                        src="./icons/cone.svg" alt="Cone"></button>
+                <button class="tool-btn" data-tool="text" title="Note"><img
+                        src="./icons/text.svg" alt="Text"></button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" data-tool="arrow-straight" title="Straight Arrow"><img
+                        src="./icons/arrow.svg"
+                        alt="Straight Arrow"></button>
+                <button class="tool-btn" data-tool="arrow-run" title="Run Arrow"><img
+                        src="./icons/arrow-run.svg"
+                        alt="Run Arrow"></button>
+                <button class="tool-btn" data-tool="arrow-pass" title="Pass Arrow"><img
+                        src="./icons/arrow-pass.svg"
+                        alt="Pass Arrow"></button>
+                <button class="tool-btn" data-tool="arrow-press" title="Pressing Arrow"><img
+                        src="./icons/arrow-press.svg"
+                        alt="Press Arrow"></button>
+                <button class="tool-btn" data-tool="line" title="Line"><img
+                        src="./icons/line.svg" alt="Line"></button>
+                <button class="tool-btn" data-tool="link" title="Link Teammates"><img
+                        src="./icons/link.svg" alt="Link"></button>
+                <button class="tool-btn" data-tool="path-find" title="Passing Path"><img
+                        src="./icons/path-find.svg"
+                        alt="Path Find"></button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" id="btn-zoom-in-tool" title="Zoom In"><img
+                        src="./icons/zoom-in.svg" alt="Zoom In"></button>
+                <button class="tool-btn" id="btn-zoom-out-tool" title="Zoom Out"><img
+                        src="./icons/zoom-out.svg" alt="Zoom Out"></button>
+                <button class="tool-btn" id="btn-theme" title="Toggle Theme"><img
+                        src="./icons/theme.svg" alt="Theme"></button>
+            </div>
+        </aside>
+
+        <section class="pitch-container">
+            <div class="formations-header">
+                <div class="formation-selector home-formation">
+                    <div class="badge home-badge">Home</div>
+                    <select id="home-formation-select">
+                        <option value="">Select Formation</option>
+                        <option value="4-4-2">4-4-2</option>
+                        <option value="4-3-3">4-3-3</option>
+                        <option value="3-5-2">3-5-2</option>
+                        <option value="4-5-1">4-5-1</option>
+                        <option value="3-4-3">3-4-3</option>
+                        <option value="5-3-2">5-3-2</option>
+                    </select>
+                </div>
+                <div class="formation-selector away-formation">
+                    <select id="away-formation-select">
+                        <option value="">Select Formation</option>
+                        <option value="4-4-2">4-4-2</option>
+                        <option value="4-3-3">4-3-3</option>
+                        <option value="3-5-2">3-5-2</option>
+                        <option value="4-5-1">4-5-1</option>
+                        <option value="3-4-3">3-4-3</option>
+                        <option value="5-3-2">5-3-2</option>
+                    </select>
+                    <div class="badge away-badge">Away</div>
+                </div>
+            </div>
+
+            <div class="pitch-wrapper" id="pitch-wrapper">
+                <div class="pitch" id="pitch">
+                    <svg class="pitch-lines" viewBox="0 0 1050 680" width="100%" height="100%">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#ffffff" />
+                            </marker>
+                            <marker id="arrowhead-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5"
+                                orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#ffcc00" />
+                            </marker>
+                            <marker id="arrowhead-dark" markerWidth="10" markerHeight="7" refX="9" refY="3.5"
+                                orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#000000" />
+                            </marker>
+                        </defs>
+                        <rect x="0" y="0" width="1050" height="680" fill="#3a5a40" id="pitch-bg" />
+                        <rect x="25" y="25" width="1000" height="630" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <line x1="525" y1="25" x2="525" y2="655" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="525" cy="340" r="91.5" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="525" cy="340" r="4" fill="#ffffff" />
+                        <rect x="25" y="138.5" width="165" height="403" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <rect x="25" y="248.5" width="55" height="183" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="135" cy="340" r="4" fill="#ffffff" />
+                        <path d="M 190 263.6 A 91.5 91.5 0 0 1 190 416.4" fill="none" stroke="#ffffff"
+                            stroke-width="2" />
+                        <rect x="860" y="138.5" width="165" height="403" fill="none" stroke="#ffffff"
+                            stroke-width="2" />
+                        <rect x="970" y="248.5" width="55" height="183" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="915" cy="340" r="4" fill="#ffffff" />
+                        <path d="M 860 263.6 A 91.5 91.5 0 0 0 860 416.4" fill="none" stroke="#ffffff"
+                            stroke-width="2" />
+                        <path d="M 25 35 A 10 10 0 0 0 35 25" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M 25 645 A 10 10 0 0 1 35 655" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M 1025 25 A 10 10 0 0 0 1015 35" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M 1025 655 A 10 10 0 0 1 1015 645" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <rect x="15" y="303.4" width="10" height="73.2" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <rect x="1025" y="303.4" width="10" height="73.2" fill="none" stroke="#ffffff"
+                            stroke-width="2" />
+                    </svg>
+
+                    <svg id="draw-layer" width="100%" height="100%"
+                        style="position:absolute; top:0; left:0; pointer-events:none; z-index: 10;"></svg>
+
+                    <div id="marker-layer"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; z-index: 20; pointer-events: none;">
+                        <div class="marker ball" id="ball" style="left: 525px; top: 340px;"></div>
+                    </div>
+                </div>
+
+                <div class="zoom-controls">
+                    <button id="btn-zoom-out"><img src="./icons/zoom-out.svg"
+                            alt="Zoom In"></button>
+                    <button id="btn-reset-zoom">100%</button>
+                    <button id="btn-zoom-in"><img
+                            src="./icons/zoom-in.svg"
+                            alt="Zoom Out"></button>
+                </div>
+            </div>
+
+            <div class="footer-status">
+                <span id="active-tool-label">Active Tool: Move</span>
+                <span id="footer-warning" class="warning-text hidden">Cannot erase players</span>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="section-title">Pitch Color</h3>
+                <div class="preset-colors">
+                    <button class="color-btn pitch-color active" style="background-color: #3a5a40;"
+                        data-color="#3a5a40"></button>
+                    <button class="color-btn pitch-color" style="background-color: #5d4037;"
+                        data-color="#5d4037"></button>
+                    <button class="color-btn pitch-color" style="background-color: #4527a0;"
+                        data-color="#4527a0"></button>
+                </div>
+                <input type="color" id="pitch-color-picker" class="custom-color-picker" value="#3a5a40">
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Squad Colors</h3>
+                <div class="preset-colors">
+                    <button class="color-btn home-color active" style="background-color: #e63946;"
+                        data-color="#e63946"></button>
+                    <button class="color-btn home-color" style="background-color: #fca311;"
+                        data-color="#fca311"></button>
+                    <button class="color-btn home-color" style="background-color: #7b2cbf;"
+                        data-color="#7b2cbf"></button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Away Colors</h3>
+                <div class="preset-colors">
+                    <button class="color-btn away-color active" style="background-color: #457b9d;"
+                        data-color="#457b9d"></button>
+                    <button class="color-btn away-color" style="background-color: #f72585;"
+                        data-color="#f72585"></button>
+                    <button class="color-btn away-color" style="background-color: #2dc653;"
+                        data-color="#2dc653"></button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Goalkeeper Color</h3>
+                <div class="preset-colors">
+                    <button class="color-btn gk-color active" style="background-color: #f77f00;"
+                        data-color="#f77f00"></button>
+                    <button class="color-btn gk-color" style="background-color: #000000;" data-color="#000000"></button>
+                    <button class="color-btn gk-color" style="background-color: #e9c46a;" data-color="#e9c46a"></button>
+                </div>
+            </div>
+
+            <div class="sidebar-section roster-panel">
+                <h3 class="section-title">Team Roster</h3>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="home-roster">HOME</button>
+                    <button class="tab-btn" data-tab="away-roster">AWAY</button>
+                </div>
+                <div class="tab-content active" id="home-roster">
+                    <div class="roster-list" id="home-roster-list">
+                        <div class="empty-roster">Select a formation</div>
+                    </div>
+                </div>
+                <div class="tab-content" id="away-roster">
+                    <div class="roster-list" id="away-roster-list">
+                        <div class="empty-roster">Select a formation</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section selection-panel hidden" id="selection-panel">
+                <h3 class="section-title">Selection</h3>
+                <div id="selection-details">
+                </div>
+                <button id="btn-remove-selected" class="btn btn-danger btn-full">Remove marker</button>
+            </div>
+
+            <div class="sidebar-section stats-panel">
+                <h3 class="section-title">Board Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Home players</span>
+                        <span class="stat-value" id="stat-home">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Away players</span>
+                        <span class="stat-value" id="stat-away">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Arrows drawn</span>
+                        <span class="stat-value" id="stat-arrows">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Cones</span>
+                        <span class="stat-value" id="stat-cones">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

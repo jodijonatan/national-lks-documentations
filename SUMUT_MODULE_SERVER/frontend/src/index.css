@@ -1,0 +1,23 @@
+/* Custom classes from UI templates */
+
+.barcode {
+    background-image: repeating-linear-gradient(
+        90deg,
+        #101410 0px,
+        #101410 2px,
+        transparent 2px,
+        transparent 5px,
+        #101410 5px,
+        #101410 6px,
+        transparent 6px,
+        transparent 10px
+    );
+    height: 40px;
+}
+
+.ticket-perforation {
+    border-top: 2px dashed #E4E8DE; /* Matches tailwind-config.js chalkline color */
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    height: 0;
+}

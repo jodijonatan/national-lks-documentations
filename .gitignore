@@ -1,0 +1,10 @@
+# Meta file macOS
+**/__MACOSX
+**/.DS_Store
+
+# Dependencies (Project PHP & Node.js)
+**/vendor/
+**/node_modules/
+
+# Environment files
+**/.env
